@@ -48,7 +48,7 @@ input {
         // drag false
         // drag-lock
         // natural-scroll
-        accel-speed 0.78
+        accel-speed 1.0
         // accel-profile "flat"
         // scroll-method "two-finger"
         // disabled-on-external-mouse

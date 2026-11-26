@@ -22,8 +22,10 @@ else
 fi
 alias ffmpeg='ffmpeg -hide_banner'
 alias ffprobe='ffprobe -hide_banner'
-alias cc='claude --plugin-dir /home/grota/Projects/personal/beppe-claude-mods/plugins/collapse-tools/ --plugin-dir /home/grota/Projects/personal/tmux-orchestrator/plugins/claude'
-alias ccp="claude --plugin-dir /home/grota/Projects/personal/beppe-claude-mods/plugins/collapse-tools/ --plugin-dir /home/grota/Projects/personal/tmux-orchestrator/plugins/claude/ --settings '{\"enabledPlugins\": {\"sf-timetracker@sparkfabrik-plugins\": false}}'"
+alias cc='CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude --plugin-dir /home/grota/Projects/personal/beppe-claude-mods/plugins/collapse-tools/ --plugin-dir /home/grota/Projects/personal/tmux-orchestrator/plugins/claude'
+alias ccp="CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude --plugin-dir /home/grota/Projects/personal/beppe-claude-mods/plugins/collapse-tools/ --plugin-dir /home/grota/Projects/personal/tmux-orchestrator/plugins/claude/ --settings '{\"enabledPlugins\": {\"sf-timetracker@sparkfabrik-plugins\": false}}'"
+alias cg='chatgpt --ozone-platform=wayland'
+alias co='codex'
 alias pg='pgrep -a'
 alias rstty='stty start undef stop undef'
 alias ..="cd ../"

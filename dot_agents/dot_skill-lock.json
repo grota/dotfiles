@@ -1,6 +1,57 @@
 {
   "version": 3,
-  "skills": {},
+  "skills": {
+    "openspec-apply-change": {
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Fission-AI/OpenSpec.git",
+      "ref": "v2.1.1",
+      "skillPath": "skills/openspec-apply-change/SKILL.md",
+      "skillFolderHash": "bde866776c55fa1f9e7472c767f7f26ba31fbb57",
+      "installedAt": "2026-11-20T11:21:47.803Z",
+      "updatedAt": "2026-11-20T11:21:48.793Z"
+    },
+    "openspec-archive-change": {
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Fission-AI/OpenSpec.git",
+      "ref": "v2.1.1",
+      "skillPath": "skills/openspec-archive-change/SKILL.md",
+      "skillFolderHash": "b936998a7f9b28d2e99e8ee9be55187214abe1af",
+      "installedAt": "2026-11-20T11:21:47.803Z",
+      "updatedAt": "2026-11-20T11:21:48.793Z"
+    },
+    "openspec-explore": {
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Fission-AI/OpenSpec.git",
+      "ref": "v2.1.1",
+      "skillPath": "skills/openspec-explore/SKILL.md",
+      "skillFolderHash": "e28ef0a32fff065a6f4f18e6e8d2fa3109d33eed",
+      "installedAt": "2026-11-20T11:21:47.803Z",
+      "updatedAt": "2026-11-20T11:21:48.793Z"
+    },
+    "openspec-propose": {
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Fission-AI/OpenSpec.git",
+      "ref": "v2.1.1",
+      "skillPath": "skills/openspec-propose/SKILL.md",
+      "skillFolderHash": "3cf4ecb86a0d1d812657801ad0e0a18911a46d10",
+      "installedAt": "2026-11-20T11:21:47.803Z",
+      "updatedAt": "2026-11-20T11:21:48.793Z"
+    },
+    "openspec-sync-specs": {
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Fission-AI/OpenSpec.git",
+      "ref": "v2.1.1",
+      "skillPath": "skills/openspec-sync-specs/SKILL.md",
+      "skillFolderHash": "c2852ab2485c68472a30fe5130d59ffc04523af3",
+      "installedAt": "2026-11-20T11:21:47.803Z",
+      "updatedAt": "2026-11-20T11:21:48.793Z"
+    }
+  },
   "dismissed": {
     "findSkillsPrompt": true
   },
