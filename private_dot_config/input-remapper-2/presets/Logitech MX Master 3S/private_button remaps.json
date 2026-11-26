@@ -46,5 +46,31 @@
         "target_uinput": "keyboard",
         "output_symbol": "Next",
         "mapping_type": "key_macro"
+    },
+    {
+        "input_combination": [
+            {
+                "type": 2,
+                "code": 8,
+                "origin_hash": "46064211e1205cc86236124068cf7950",
+                "analog_threshold": -1
+            }
+        ],
+        "target_uinput": "mouse",
+        "output_symbol": "if_eq($foo, 1, wheel(down, 500), wheel(down, 50))",
+        "mapping_type": "key_macro"
+    },
+    {
+        "input_combination": [
+            {
+                "type": 2,
+                "code": 8,
+                "origin_hash": "46064211e1205cc86236124068cf7950",
+                "analog_threshold": 1
+            }
+        ],
+        "target_uinput": "mouse",
+        "output_symbol": "if_eq($foo, 1, wheel(up, 500), wheel(up, 50))",
+        "mapping_type": "key_macro"
     }
 ]

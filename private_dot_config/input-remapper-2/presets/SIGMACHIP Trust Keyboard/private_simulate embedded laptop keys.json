@@ -100,5 +100,17 @@
         "target_uinput": "keyboard",
         "output_symbol": "KEY_PLAYPAUSE",
         "mapping_type": "key_macro"
+    },
+    {
+        "input_combination": [
+            {
+                "type": 1,
+                "code": 56,
+                "origin_hash": "b4551b264f66b602825145a9af079d63"
+            }
+        ],
+        "target_uinput": "keyboard",
+        "output_symbol": "set(foo, 1).hold_keys(Alt_L).set(foo, 0)",
+        "mapping_type": "key_macro"
     }
 ]
