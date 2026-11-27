@@ -9,8 +9,8 @@
 -- needs read access to /dev/input (membership in the `input` group).
 -- With `show_bar` on, an auto-hidden Noctalia bar is revealed while the
 -- overlay shows: auto-hide is switched off at runtime (`bar-auto-hide-set`
--- does not touch the settings file) and each bar's configured mode is put back
--- when the overlay closes.
+-- does not touch the settings file) and restore-bar.py puts back each bar's
+-- configured mode, output by output, when the overlay closes.
 
 local PANEL = "grota/niri-position:overlay"
 -- Niri replays its full state when the stream starts; don't flash the overlay for it.
@@ -278,9 +278,10 @@ local function handleKey(line)
   end
 end
 
--- Reveal every bar, then restore each one's configured auto-hide mode.
+-- Reveal every bar, then restore each one's configured auto-hide mode per output.
 local BAR_REVEAL = "noctalia msg bar-auto-hide-set off"
-local BAR_RESTORE = `for b in $(noctalia msg config-get bar.order | tr -d "[]',"); do noctalia msg bar-auto-hide-set "$(noctalia msg config-get "bar.$b.auto_hide" | tr -d "'")" "$b"; done`
+local DATA_HOME = noctalia.getenv("XDG_DATA_HOME") or (noctalia.getenv("HOME") .. "/.local/share")
+local BAR_RESTORE = `python3 '{DATA_HOME}/noctalia/plugins/niri-position/restore-bar.py'`
 
 local barWanted = false -- whether the bars should be revealed now
 local barApplied = false -- what the last finished command left them as
