@@ -7,6 +7,10 @@
 -- position changes or after a Super double-tap, and while Super is held, each
 -- as enabled in the settings. Super is read from `libinput debug-events`, which
 -- needs read access to /dev/input (membership in the `input` group).
+-- With `show_bar` on, an auto-hidden Noctalia bar is revealed while the
+-- overlay shows: auto-hide is switched off at runtime (`bar-auto-hide-set`
+-- does not touch the settings file) and each bar's configured mode is put back
+-- when the overlay closes.
 
 local PANEL = "grota/niri-position:overlay"
 -- Niri replays its full state when the stream starts; don't flash the overlay for it.
@@ -274,6 +278,27 @@ local function handleKey(line)
   end
 end
 
+-- Reveal every bar, then restore each one's configured auto-hide mode.
+local BAR_REVEAL = "noctalia msg bar-auto-hide-set off"
+local BAR_RESTORE = `for b in $(noctalia msg config-get bar.order | tr -d "[]',"); do noctalia msg bar-auto-hide-set "$(noctalia msg config-get "bar.$b.auto_hide" | tr -d "'")" "$b"; done`
+
+local barWanted = false -- whether the bars should be revealed now
+local barApplied = false -- what the last finished command left them as
+local barBusy = false -- a command is running; the next waits so they can't reorder
+
+local function syncBar()
+  if barBusy or barWanted == barApplied then
+    return
+  end
+  barBusy = true
+  local target = barWanted
+  noctalia.runAsync(if target then BAR_REVEAL else BAR_RESTORE, function()
+    barBusy = false
+    barApplied = target
+    syncBar()
+  end)
+end
+
 local function setPanel(open)
   if open ~= panelOpen then
     noctalia.togglePanel(PANEL)
@@ -322,6 +347,8 @@ function update()
   local now = noctalia.nowMs()
   local held = superSince ~= nil and now - superSince >= holdDelayMs()
   setPanel((held and enabled("on_hold")) or now < showUntil)
+  barWanted = panelOpen and noctalia.getConfig("show_bar") == true
+  syncBar()
 end
 
 function onExit()
@@ -331,6 +358,9 @@ function onExit()
   end
   if panelOpen then
     noctalia.togglePanel(PANEL)
+  end
+  if barApplied or barBusy then
+    noctalia.runAsync(BAR_RESTORE)
   end
 end
 

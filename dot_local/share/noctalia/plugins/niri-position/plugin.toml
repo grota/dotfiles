@@ -1,6 +1,6 @@
 id           = "grota/niri-position"
 name         = "Niri Position"
-version      = "1.1.0"
+version      = "1.2.0"
 plugin_api   = 30
 min_noctalia = "5.3.0"
 author       = "grota"
@@ -29,6 +29,13 @@ key             = "on_double_tap"
 type            = "bool"
 label_key       = "settings.on_double_tap.label"
 description_key = "settings.on_double_tap.description"
+default         = false
+
+[[setting]]
+key             = "show_bar"
+type            = "bool"
+label_key       = "settings.show_bar.label"
+description_key = "settings.show_bar.description"
 default         = false
 
 [[setting]]

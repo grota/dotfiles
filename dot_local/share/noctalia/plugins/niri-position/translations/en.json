@@ -40,6 +40,10 @@
       "description": "Show the overlay while the Super key is held",
       "label": "While Super is held"
     },
+    "show_bar": {
+      "description": "Reveal an auto-hidden Noctalia bar while the overlay is on screen",
+      "label": "Show the bar too"
+    },
     "style": {
       "description": "Dots for the workspace and column positions, or a mini-map of every workspace's columns and windows",
       "label": "Style",
