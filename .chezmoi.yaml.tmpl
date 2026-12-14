@@ -24,8 +24,4 @@ data:
 hooks:
   re-add:
     pre:
-      command: sh
-      args:
-        - -c
-        # - /home/grota/.local/share/chezmoi/chezmoi_ignored/dconf/refresh-dconf-dump.sh && noctalia config export > ~/.config/noctalia/config.toml
-        - 'case ":${XDG_CURRENT_DESKTOP}:" in *:GNOME:*) /home/grota/.local/share/chezmoi/chezmoi_ignored/dconf/refresh-dconf-dump.sh ;; esac'
+      command: {{ joinPath .chezmoi.sourceDir "chezmoi_ignored" "hooks" "re-add-pre.sh" | quote }}

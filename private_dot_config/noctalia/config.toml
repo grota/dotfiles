@@ -1,20 +1,27 @@
 [backdrop]
-blur_intensity = 0.99999997764825821
-tint_intensity = 0.0099999997764825821
+blur_intensity = 0.9999999776482582
+tint_intensity = 0.009999999776482582
 
 [bar.default]
-center = [ "clock" ]
-end = [ "clip_text", "notifications", "clipboard", "bluetooth", "group:g4", "group:g3", "control-center", "session" ]
+auto_hide = true
+center = [ "launcher", "clock", "niri-overview" ]
+contact_shadow = true
+end = [ "clip_text", "bluetooth", "group:g4", "group:g3", "control-center", "session" ]
 position = "top"
-reserve_space = true
+radius = 35
+reserve_space = false
+shadow = false
 smart_auto_hide = false
-start = [ "wallpaper", "workspaces", "tray", "network", "media" ]
+start = [ "wallpaper", "workspaces", "tray", "network", "clipboard", "notifications", "media", "theme_mode", "label_2" ]
 thickness = 40
 
     [bar.default.dead_zone.actions]
     scroll_down = "exec niri msg action focus-column-right"
     scroll_right = "none"
     scroll_up = "exec niri msg action focus-column-left"
+
+    [bar.default.monitor.HDMI-A-1]
+    auto_hide = false
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -60,6 +67,9 @@ thickness = 40
     members = [ "volume", "brightness" ]
     opacity = 1.0
     padding = 6.0
+
+[battery]
+warning_threshold = 56
 
 [desktop_widgets]
 schema_version = 2
@@ -175,7 +185,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
     box_height = 196.0
     box_width = 810.0
     cx = 960.0
-    cy = 898.0
+    cy = 898.0000610351562
     output = "HDMI-A-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -183,7 +193,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -211,7 +221,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -227,8 +237,38 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[notification]
+filter_order = [ "filter" ]
+
+    [notification.filter.filter]
+    allow_permanent = true
+    bypass_dnd = false
+    enabled = true
+    match = "tmux-orchestrator"
+    override_duration = 5000
+    play_sound = true
+    save_history = true
+    show_toast = true
+
+[plugin_settings."grota/battery-guard"]
+critical_color = "error_container"
+critical_threshold = 17
+start_threshold = 50
+
+[plugin_settings."grota/niri-position"]
+dots_position = "left"
+double_tap_ms = 200
+marker_color = "hover"
+on_double_tap = true
+on_hold = false
+overlay_placement = "floating"
+overlay_position = "auto"
+show_bar = true
+style = "map"
+timeout_ms = 800
+
 [plugins]
-enabled = [ "goodroot/noctwhspr", "grota/battery-guard", "grota/command-label", "grota/niri-position" ]
+enabled = [ "goodroot/noctwhspr", "grota/command-label", "grota/niri-position", "grota/battery-guard" ]
 
 [shell]
 clipboard_confirm_clear_history = false
@@ -237,7 +277,7 @@ niri_overview_type_to_launch_enabled = true
 [theme]
 builtin = "Ayu"
 community_palette = "Occult Umbral"
-mode = "light"
+mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
@@ -266,7 +306,7 @@ capsule_foreground = "on_secondary"
 command = "cat \"$XDG_RUNTIME_DIR/clip-notify/last\" 2>/dev/null"
 glyph = "clipboard"
 interval = 60
-max_chars = 40
+max_chars = 41
 type = "grota/command-label:label"
 
 [widget.clock]
@@ -278,7 +318,7 @@ format = "{:%H:%M | %d %B  (%A)}"
 
 [widget.control-center]
 capsule = true
-capsule_fill = "surface_variant"
+capsule_fill = "surface_container"
 color = "#037800"
 glyph = "settings"
 
@@ -290,9 +330,25 @@ color = "primary"
 command = "cat \"$XDG_RUNTIME_DIR/clip-notify/last\" 2>/dev/null"
 type = "grota/command-label:label"
 
+[widget.label_2]
+command = "/home/grota/Projects/personal/tmux-orchestrator/bin/tmux-orchestrator status"
+glyph = "robot"
+interval = 2
+type = "grota/command-label:label"
+
+    [widget.label_2.actions]
+    left = "exec /home/grota/Projects/personal/tmux-orchestrator/bin/tmux-orchestrator next-agent"
+
 [widget.network]
 scale = 1.4000000000000001
 show_label = false
+
+[widget.niri-overview]
+glyph = "clover"
+type = "custom_button"
+
+    [widget.niri-overview.actions]
+    left = "exec niri msg action toggle-overview"
 
 [widget.notifications]
 anchor = false
@@ -305,8 +361,13 @@ scale = 1.25
 capsule = true
 capsule_fill = "on_primary"
 
+[widget.tray]
+drawer_columns = 2
+
 [widget.wallpaper]
 enabled = false
 
 [widget.workspaces]
 enabled = false
+label_source = "name"
+monitors = [ "HDMI-A-1" ]

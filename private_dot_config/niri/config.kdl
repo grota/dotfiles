@@ -366,6 +366,11 @@ window-rule {
 }
 
 window-rule {
+  match title=r#"^Live Caption$"#
+  open-floating true
+}
+
+window-rule {
   match title=r#"^meet\.google\.com is sharing.*$"#
   open-floating true
 }
