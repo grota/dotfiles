@@ -23,5 +23,5 @@ data:
 
 hooks:
   re-add:
-    pre:
+    post:
       command: {{ joinPath .chezmoi.sourceDir "chezmoi_ignored" "hooks" "re-add-pre.sh" | quote }}
