@@ -85,7 +85,6 @@ chezmoi_ignored
 .config/libreoffice
 .config/libvirt
 .config/menus
-.config/mimeapps.list
 .config/monitors.xml
 .config/mpv
 .config/nautilus

@@ -272,7 +272,13 @@ enabled = [ "goodroot/noctwhspr", "grota/command-label", "grota/niri-position", 
 
 [shell]
 clipboard_confirm_clear_history = false
+clipboard_image_action_command = "noctalia msg annotate {path}"
 niri_overview_type_to_launch_enabled = true
+
+    [shell.screenshot]
+    annotate = true
+    freeze_screen = false
+    remember_last_region = true
 
 [theme]
 builtin = "Ayu"
