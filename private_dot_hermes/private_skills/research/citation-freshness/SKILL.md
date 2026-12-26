@@ -37,3 +37,9 @@ Before quoting any figure:
 Applies to: health-centre and pharmacy hours, public-office schedules, transport
 timetables, ticket prices, subsidy/benefit eligibility, anything with a campaign
 name. A current-looking page about an unchanged name is the default failure mode.
+
+A price or cost guide whose title carries a year ("¿cuánto cuesta … en 2025?")
+is that year's guide even while it still ranks first — quote it as that cycle's
+range, with the year, never as today's price. The same applies to a business
+listing or a screenshot of ratings: it is a snapshot of when it was captured, not
+the live record, so re-fetch it rather than citing the number from memory.

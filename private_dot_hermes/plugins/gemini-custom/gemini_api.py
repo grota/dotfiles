@@ -375,7 +375,7 @@ def list_voice_catalog(*, api_key: str, cache_path: Path, ttl_seconds: int = 864
 # --- chunk cap: the number Hermes needs before it ever calls us ------------
 #
 # Hermes splits a long reply *before* dispatching to a provider and takes the
-# per-request cap from ``tools.tts_tool_delivery.PROVIDER_MAX_TEXT_LENGTH`` — a
+# per-request cap from ``speech.synthesis.delivery.PROVIDER_MAX_TEXT_LENGTH`` — a
 # plain dict of provider -> characters, falling back to 4000 for a name it does
 # not know. That table is importable at plugin-registration time, which is
 # earlier than the first reply, so a plugin can publish its cap there and the
@@ -470,6 +470,15 @@ def chunk_cap_for(model: Optional[str] = None, *, allow_network: bool = True) ->
     return max(1000, int(tokens * CHARS_PER_TOKEN_FLOOR) // 1000 * 1000)
 
 
+def _delivery_module():
+    """Hermes' TTS delivery module, under its current or its pre-1.x name."""
+    try:
+        from speech.synthesis import delivery
+    except ModuleNotFoundError:  # Hermes 0.x
+        from tools import tts_tool_delivery as delivery
+    return delivery
+
+
 def _provider_table() -> dict[str, int]:
     """Hermes' provider→cap table, or a loud ``ChunkCapContractError``.
 
@@ -479,26 +488,24 @@ def _provider_table() -> dict[str, int]:
     ``hermes plugins doctor``, in the gateway log, and in every reply.
     """
     try:
-        from tools.tts_tool_delivery import PROVIDER_MAX_TEXT_LENGTH
+        PROVIDER_MAX_TEXT_LENGTH = _delivery_module().PROVIDER_MAX_TEXT_LENGTH
     except Exception as exc:
         raise ChunkCapContractError(
             "gemini-custom: Hermes' chunk-cap table is gone "
-            "(tools.tts_tool_delivery.PROVIDER_MAX_TEXT_LENGTH). Without it the "
+            "(speech.synthesis.delivery.PROVIDER_MAX_TEXT_LENGTH). Without it the "
             "plugin cannot publish its per-request cap and long replies would be "
             "split at 4000 characters. Fix the import path or pin the cap in "
             "Hermes itself.") from exc
     if not isinstance(PROVIDER_MAX_TEXT_LENGTH, dict):
         raise ChunkCapContractError(
-            "gemini-custom: tools.tts_tool_delivery.PROVIDER_MAX_TEXT_LENGTH is "
+            "gemini-custom: speech.synthesis.delivery.PROVIDER_MAX_TEXT_LENGTH is "
             f"{type(PROVIDER_MAX_TEXT_LENGTH).__name__}, expected a dict.")
     return PROVIDER_MAX_TEXT_LENGTH
 
 
 def _resolve_via_hermes(name: str, cap: int) -> int:
     """What Hermes' own resolver returns for *name* with an empty config."""
-    from tools.tts_tool_delivery import _resolve_max_text_length
-
-    return int(_resolve_max_text_length(name, {}))
+    return int(_delivery_module()._resolve_max_text_length(name, {}))
 
 
 def _config_override(name: str) -> Optional[int]:
@@ -523,7 +530,7 @@ def _check_contract(name: str, cap: int) -> None:
         raise ChunkCapContractError(
             "gemini-custom: published max_text_length=%d for '%s' but Hermes "
             "resolves %s. Its chunk-cap contract changed — see "
-            "tools/tts_tool_delivery._resolve_max_text_length." % (cap, name, resolved))
+            "speech/synthesis/delivery._resolve_max_text_length." % (cap, name, resolved))
 
 
 def install_chunk_cap(name: str = "gemini-custom", *, allow_network: bool = False,

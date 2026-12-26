@@ -513,11 +513,11 @@ local/bin/plannotator
 # category dir wholesale — a negation cannot re-include below an ignored parent.
 .hermes/skills/*/*
 !.hermes/skills/autonomous-ai-agents/hermes-agent-local
-!.hermes/skills/devops/hermes-pm-maintenance
 !.hermes/skills/devops/multilingual-tts-voice-switching
 !.hermes/skills/devops/verifying-external-service-access
 !.hermes/skills/productivity/pdf-table-extraction
 !.hermes/skills/productivity/public-service-watch
+!.hermes/skills/productivity/retail-listing-extraction
 !.hermes/skills/research/citation-freshness
 !.hermes/skills/software-development/hermes-plugin-development
 .hermes/skills/.locks

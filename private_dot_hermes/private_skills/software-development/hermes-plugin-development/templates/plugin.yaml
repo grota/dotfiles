@@ -2,10 +2,12 @@ manifest_version: 1
 name: my-provider          # directory name, plugin key, `hermes plugins enable <name>`
 kind: standalone           # standalone | backend | exclusive | platform | model-provider
 version: 0.1.0
-requires_hermes: ">=0.22.2"
+requires_hermes: ">=1.1.0" # first release with hermes_sdk
 description: >-
   One sentence on the backend it provides and what the built-ins cannot do.
 author: <user or team>
 license: MIT
 tags: [tts]
+optional_env:              # services.secrets.get() only sees names declared here or in requires_env
+  - MY_API_KEY
 capabilities: []           # MUST be a list; a mapping is ignored with a warning

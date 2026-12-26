@@ -223,13 +223,20 @@ _TAG_SYSTEM_PROMPT = (
 
 
 
+def _tag_rewriter():
+    """Hermes' auxiliary-model rewrite helper, under its current or its pre-1.x path."""
+    try:
+        from speech.synthesis.providers import _rewrite_with_auxiliary_model
+    except ModuleNotFoundError:  # Hermes 0.x
+        from tools.tts_tool_providers import _rewrite_with_auxiliary_model
+    return _rewrite_with_auxiliary_model
+
+
 def _rewrite_tags(system_prompt: str, user_prompt: str, fallback: str) -> str:
     """Delegate to Hermes' tag-rewrite helper (task ``tts_audio_tags``, aux model)."""
     import logging
 
-    from tools.tts_tool_providers import _rewrite_with_auxiliary_model
-
-    return _rewrite_with_auxiliary_model(
+    return _tag_rewriter()(
         system_prompt, user_prompt, fallback, label="gemini-custom TTS",
         fallback_label="untagged text", level=logging.DEBUG)
 

@@ -1,16 +1,14 @@
-"""Plugin entry point: register one provider instance with Hermes.
+"""Plugin entry point: export one module-level ``plugin`` (Hermes Python SDK).
 
-The provider object must be cheap to construct — it is created at discovery time,
-before any key or config is guaranteed to exist. Resolve credentials and config
-inside the provider's methods, per call (see provider.py).
+Do not also define ``register(ctx)``: it takes precedence and the SDK object is ignored.
 """
 
 from __future__ import annotations
 
+from hermes_sdk import Plugin
+
 from .provider import MyProvider
 
-_PROVIDER = MyProvider()
-
-
-def register(ctx) -> None:
-    ctx.register_tts_provider(_PROVIDER)   # or register_transcription_provider / …
+plugin = Plugin()
+plugin.speech(MyProvider)   # Hermes calls MyProvider(services) at activation; TTS and STT only
+# Backends that need no secrets or settings, and every other family: plugin.provider(instance)

@@ -166,14 +166,14 @@ check("ogg path kept", provider._ogg_path("/tmp/tts_1.ogg") == "/tmp/tts_1.ogg")
 
 # ---- Hermes chunk cap: the key must live in tts.<provider> ---------------
 try:
-    from tools.tts_tool_delivery import _resolve_max_text_length
+    from speech.synthesis.delivery import _resolve_max_text_length
 
     check("cap honoured at tts.<provider>",
           _resolve_max_text_length("gemini-custom", {"gemini-custom": {"max_text_length": 16000}}) == 16000)
     check("cap inert under tts.providers",
           _resolve_max_text_length("gemini-custom", {"providers": {"gemini-custom": {"max_text_length": 16000}}}) == 4000)
 except ImportError:
-    print("SKIP cap checks (tools.tts_tool_delivery not importable)")
+    print("SKIP cap checks (speech.synthesis.delivery not importable)")
 
 # ---- SSE parsing ---------------------------------------------------------
 sse = "\n".join([
@@ -195,7 +195,7 @@ check("default_voice follows config", inst.default_voice() == provider.resolve_s
 
 # ---- chunk cap: published to Hermes' table, no config key ---------------
 try:
-    from tools.tts_tool_delivery import PROVIDER_MAX_TEXT_LENGTH, _resolve_max_text_length
+    from speech.synthesis.delivery import PROVIDER_MAX_TEXT_LENGTH, _resolve_max_text_length
 
     PROVIDER_MAX_TEXT_LENGTH.pop("gemini-custom", None)
     api._table.clear()
@@ -210,7 +210,7 @@ try:
     PROVIDER_MAX_TEXT_LENGTH.pop("gemini-custom", None)
     api._table.clear()
 except ImportError:
-    print("SKIP cap-install checks (tools.tts_tool_delivery not importable)")
+    print("SKIP cap-install checks (speech.synthesis.delivery not importable)")
 
 # introspection cache: a cached window drives the number, offline
 _orig_home = os.environ.get("HERMES_HOME")
@@ -229,6 +229,11 @@ else:
     os.environ["HERMES_HOME"] = _orig_home
 
 # ---- inline vocal tags (auxiliary task, off by default) -----------------
+# _tagged_text swallows errors so speech never fails; a moved helper must show up here
+try:
+    check("tag rewrite helper exists in this Hermes", callable(provider._tag_rewriter()))
+except ImportError as exc:
+    check("tag rewrite helper exists in this Hermes", False, str(exc))
 _orig_rewrite = provider._rewrite_tags
 provider._rewrite_tags = lambda system, user, fallback: fallback.replace("Hola", "Hola <laugh>")
 check("tags off by default", provider.GeminiCustomTTS()._tagged_text("Hola.", {}) == "Hola.")
@@ -268,7 +273,7 @@ check("tagged-with-specials text is detected",
 
 # ---- chunk-cap contract: must fail loudly when Hermes changes -----------
 try:
-    from tools.tts_tool_delivery import PROVIDER_MAX_TEXT_LENGTH
+    from speech.synthesis.delivery import PROVIDER_MAX_TEXT_LENGTH
 
     api._table.clear()
     PROVIDER_MAX_TEXT_LENGTH.pop("gemini-custom", None)
@@ -305,7 +310,7 @@ try:
     api._table.clear()
     api.install_chunk_cap(strict=True)
 except ImportError:
-    print("SKIP contract checks (tools.tts_tool_delivery not importable)")
+    print("SKIP contract checks (speech.synthesis.delivery not importable)")
 
 # ---- model chain, quota state, edge fallback ----------------------------
 check("chain: list kept in order", provider._clean_models(["a", "b"]) == ["a", "b"])

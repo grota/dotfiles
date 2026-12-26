@@ -9,7 +9,7 @@ One speaker, one turn, the reply text is the transcript. That is the whole job.
 
 ## Why this exists
 
-The built-in adapter (`tools/tts_tool_providers.py::_generate_gemini_tts`) is
+The built-in adapter (`speech/synthesis/providers.py::_generate_gemini_tts`) is
 written for the 2.5 generation: it pulls `inlineData.data` out of
 `generateContent`, ignores the reported `mimeType`, and prepends its own RIFF
 header. Gemini 3.8 already returns a WAV, so the file ends up with a WAV inside
@@ -93,7 +93,7 @@ daily budget"}`.
 ## Chunk cap — supplied by the plugin, not by config
 
 Hermes splits a long reply **before** any provider code runs, taking the
-per-request cap from `tools.tts_tool_delivery.PROVIDER_MAX_TEXT_LENGTH` (and
+per-request cap from `speech.synthesis.delivery.PROVIDER_MAX_TEXT_LENGTH` (and
 falling back to 4000 characters for a name it does not know). That table is
 importable at plugin-registration time, which is earlier than the first reply, so
 the plugin publishes its own entry there:

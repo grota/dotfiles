@@ -1,7 +1,7 @@
 ---
 name: pdf-table-extraction
 description: "Use when a PDF's data is positional: comparison tables."
-version: 1.0.0
+version: 1.0.1
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -35,6 +35,21 @@ cell owns which number. Every price, every coverage flag, and every "included
 / optional / excluded" marker is then unattributable. **NEVER compare values
 you have not bound to a cell.** If you cannot name the row and column a number
 came from, you do not have that number.
+
+## Get a Python with PyMuPDF
+
+PyMuPDF (`import pymupdf`) is a Python library and is not part of Hermes' own environment. Never
+`pip install` it there. Use the side environment the bundled `pdf` skill also uses; the first call
+builds it (about 110 MB), later calls only print its interpreter path:
+
+```bash
+PY="$(hermes pm environment pdf-pymupdf --requirement 'pymupdf>=1.26,<3' --requirement 'pymupdf4llm>=0.2,<3')"
+"$PY" scripts/extract_comparison_table.py TABLE.pdf --pages 1-4
+```
+
+Keep the name and both requirements exactly as written so the two skills share one environment. Run
+the snippets below with `"$PY"` too. In a sandbox without `hermes`, follow the fallback in the `pdf`
+skill's `references/ocr-extraction.md`.
 
 ## Procedure
 
@@ -99,7 +114,7 @@ came from, you do not have that number.
   wrapped line in half and interleaves two cells. Bucket by line height and
   re-tune per page.
 - **Unplaced image masks pollute icon extraction.** Filter `y0 == 1 and
-  x0 == 1` (a `-1` width) or every row gains a phantom "status".
+x0 == 1` (a `-1` width) or every row gains a phantom "status".
 - **Identical icons repeat within one cell** (a row may legitimately be
   included with several sub-bullets). Dedupe per row-band, not globally.
 - **Trusting `vision_analyze` for the full table is slow and lossy** — a
@@ -131,5 +146,5 @@ and an offer to draft the follow-up question to the broker. Keep it in the
 language the user wrote in.
 
 `scripts/extract_comparison_table.py` implements steps 1-5 end to end:
-`python extract_comparison_table.py TABLE.pdf --pages 1-4` prints the legend
+`"$PY" scripts/extract_comparison_table.py TABLE.pdf --pages 1-4` prints the legend
 it decoded plus one row per label with both columns' text and statuses.

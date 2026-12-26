@@ -8,9 +8,10 @@ Usage:
     python extract_comparison_table.py TABLE.pdf
     python extract_comparison_table.py TABLE.pdf --pages 1-4 --label-max-x 155 --split-x 292
 
-Requires pymupdf. Install into a throwaway dir if the ambient env lacks it:
-    python -m pip install --target "$SCRATCH/pylibs" pymupdf
-    PYTHONPATH="$SCRATCH/pylibs" python extract_comparison_table.py TABLE.pdf
+Requires pymupdf. Run it with the python of Hermes' shared PDF side environment:
+    PY="$(hermes pm environment pdf-pymupdf --requirement 'pymupdf>=1.26,<3' \\
+        --requirement 'pymupdf4llm>=0.2,<3')"
+    "$PY" extract_comparison_table.py TABLE.pdf
 
 Auto-detects column boundaries and decodes status icons from the document's own
 legend, so a human only intervenes on genuinely ambiguous rows.
@@ -23,7 +24,8 @@ import sys
 try:
     import pymupdf
 except ImportError:
-    sys.exit("pymupdf missing: python -m pip install --target <dir> pymupdf")
+    sys.exit("pymupdf missing: run with the python printed by 'hermes pm environment "
+             "pdf-pymupdf' (full command in this script's docstring)")
 
 
 def load_icons(doc, page):
@@ -56,6 +58,11 @@ def find_legend(doc, page, y_tolerance=3):
     return legend
 
 
+# Label y is rounded to line_height, and cells or icons on the same printed row can sit a
+# little higher than the label, so a row starts this many points above its label band.
+ROW_SLACK = 4
+
+
 def label_bands(page, label_max_x, y_lo, y_hi, line_height=4):
     """Group left-column label text into sorted (y, label) rows."""
     rows = collections.defaultdict(list)
@@ -68,7 +75,7 @@ def label_bands(page, label_max_x, y_lo, y_hi, line_height=4):
 def column_text(page, lo, hi, y_lo, y_hi, line_height=4):
     rows = collections.defaultdict(list)
     for w in page.get_text("words"):
-        if lo <= w[0] <= hi and y_lo < w[1] < y_hi:
+        if lo <= w[0] <= hi and y_lo <= w[1] < y_hi:
             rows[round(w[1] / line_height) * line_height].append((round(w[0]), w[4]))
     return sorted((y, " ".join(t for _, t in sorted(v))) for y, v in rows.items())
 
@@ -118,7 +125,8 @@ def main():
         for i, (y, name) in enumerate(bands):
             if not name or name.lower() in ("coberturas", "coverage"):
                 continue
-            nxt = bands[i + 1][0] if i + 1 < len(bands) else bottom
+            nxt = bands[i + 1][0] - ROW_SLACK if i + 1 < len(bands) else bottom
+            y -= ROW_SLACK
             left = dedupe([legend.get(h, h) for iy, ix, h in icons
                            if args.label_max_x <= ix < args.split_x and y <= iy < nxt])
             right = dedupe([legend.get(h, h) for iy, ix, h in icons

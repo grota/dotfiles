@@ -13,7 +13,7 @@ into Hermes' own table so nothing has to be written to ``config.yaml``:
           style: "warm and natural"
 
 The cap is Hermes-side: ``text_to_speech`` splits a long reply *before* any
-provider code runs, reading ``tools.tts_tool_delivery.PROVIDER_MAX_TEXT_LENGTH``.
+provider code runs, reading ``speech.synthesis.delivery.PROVIDER_MAX_TEXT_LENGTH``.
 Publishing an entry at registration time (and refreshing it from the
 ``pre_llm_call`` hook, one metadata request per model per 30 days) removes the
 need for a duplicate ``tts.gemini-custom.max_text_length`` key — the reason this

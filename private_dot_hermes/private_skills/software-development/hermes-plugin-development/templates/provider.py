@@ -1,9 +1,10 @@
 """Provider skeleton. Copy, rename, fill in the methods that matter.
 
 Rules that are easy to get wrong:
+  * __init__ runs at activation, before any key is guaranteed to exist: store services, read nothing.
   * is_available() must not network and must not raise — it runs on every dispatch.
   * voice_compatible opt-in: default False ships a file, not a voice bubble.
-  * synthesize() must raise on failure and write exactly output_path.
+  * synthesize() must raise on failure and return the path it wrote.
   * stream() may run concurrently; keep it stateless.
 """
 
@@ -11,11 +12,16 @@ from __future__ import annotations
 
 from typing import Any, Iterator, Optional
 
-from agent.tts_provider import TTSProvider
+from hermes_sdk import Services
+from hermes_sdk.providers import TTSProvider
 
 
 class MyProvider(TTSProvider):
     streams_pcm = False          # True only if stream() yields raw int16 PCM
+    stream_sample_rate = None    # required (finite, >= 1) when streams_pcm is True
+
+    def __init__(self, services: Services) -> None:
+        self._services = services
 
     @property
     def name(self) -> str:
@@ -29,11 +35,10 @@ class MyProvider(TTSProvider):
         return bool(self._key())  # no network here
 
     def _key(self) -> Optional[str]:
-        import os
-        for var in ("MY_API_KEY",):
-            if (os.environ.get(var) or "").strip():
-                return os.environ[var].strip()
-        return None              # then fall back to the profile dotenv, per call
+        return self._services.secrets.get("MY_API_KEY")  # per call; declared in plugin.yaml
+
+    def _setting(self, key: str, default: Any = None) -> Any:
+        return self._services.settings.get(key, default)  # plugins.entries.<id>.settings.<key>
 
     def list_voices(self) -> list[dict[str, Any]]:
         return []                # [{"id": ..., "display": ..., "language": ...}]

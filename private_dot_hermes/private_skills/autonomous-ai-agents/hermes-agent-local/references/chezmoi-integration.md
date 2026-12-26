@@ -7,7 +7,9 @@ setup (chezmoi + gpg).
 
 Track (small, hand-authored, stable):
 
-- `config.yaml` (settings only — it holds no secrets) and `SOUL.md`
+- `config.yaml` — **encrypted** (`chezmoi add --encrypt`): it can hold credential
+  material, chat ids and addresses, so never add it in plaintext
+- `SOUL.md`
 - `memories/MEMORY.md` + `memories/USER.md` — **encrypted** (`chezmoi chattr +encrypted`)
 - agent-created skills **only** (never bundled ones: `hermes update` reseeds them
   into every profile, so the tree churns forever)
@@ -49,6 +51,15 @@ comm -23 \
 
 Contributed plugins installed from the catalog are **not** yours to version —
 `chezmoi forget --force <path>` them and leave the target in place.
+
+**A plugin dir you version must have exactly one writer.** `hermes plugins adopt`
+and `hermes plugins install file://…` both make the dir a tracked git install,
+and `hermes plugins update` then runs `git pull` in place inside it — so a
+`chezmoi apply` and a plugin update take turns overwriting one tree. Choose per
+dir: dotfile-managed plugin → drop-in dir only, no install row, `chezmoi apply`
+reigns (`references/plugins-install-and-provenance.md` has the full route table);
+third-party plugin you want updates for → catalog/git install, and forget it in
+chezmoi.
 
 ## Commands that bite
 
